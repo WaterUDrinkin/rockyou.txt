@@ -1,0 +1,40 @@
+title: Failed Windows Logon Attempt
+id: 7b49556c-9c5d-41e3-97b0-2af46b8c282d
+name: failed_windows_logon
+status: experimental
+description: Building block. Matches one failed logon (Event 4625). Used by the correlation rule below.
+author: WaterUDrinkin
+date: 2026-12-13
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+level: informational
+---
+title: Possible Brute Force - Many Failed Logons From One Source
+id: d5e0c511-54de-4f48-a406-62f2594ce27c
+status: experimental
+description: Flags 10 or more failed logons from one source IP within 5 minutes.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+author: WaterUDrinkin
+date: 2026-12-13
+tags:
+  - attack.credential-access
+  - attack.t1110
+correlation:
+  type: event_count
+  rules:
+    - failed_windows_logon
+  group-by:
+    - IpAddress
+  timespan: 5m
+  condition:
+    gte: 10
+falsepositives:
+  - Users with expired saved passwords
+  - Misconfigured service accounts
+level: medium

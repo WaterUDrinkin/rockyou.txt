@@ -1,0 +1,35 @@
+title: Office Application Spawns Command Shell or Script Host
+id: e8905d03-fdad-4e39-b17e-f2e8d9e5f228
+status: experimental
+description: Detects Word, Excel, PowerPoint or Outlook starting a shell or script host. Common in phishing macro attacks.
+references:
+  - https://attack.mitre.org/techniques/T1204/002/
+  - https://attack.mitre.org/techniques/T1059/
+author: WaterUDrinkin
+date: 2026-12-13
+tags:
+  - attack.execution
+  - attack.t1204.002
+  - attack.t1059
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+      - '\outlook.exe'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+  condition: selection_parent and selection_child
+falsepositives:
+  - Rare legitimate macros that call a shell
+level: high

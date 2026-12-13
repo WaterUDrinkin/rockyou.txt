@@ -1,0 +1,23 @@
+title: Member Added To Local Administrators Group
+id: 88fa6e11-92ee-4d85-9840-33e13daef823
+status: experimental
+description: Detects Event 4732 when a member joins the local Administrators group.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: WaterUDrinkin
+date: 2026-12-13
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetUserName: 'Administrators'
+  condition: selection
+falsepositives:
+  - Approved IT onboarding and help desk changes
+level: medium

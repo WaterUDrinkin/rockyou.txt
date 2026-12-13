@@ -1,0 +1,29 @@
+title: Suspicious Process Access To LSASS
+id: fa2cd718-f09e-43b6-8deb-60366f230259
+status: experimental
+description: Detects Sysmon Event 10 where a process opens LSASS with read-memory rights. Used to dump credentials.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: WaterUDrinkin
+date: 2026-12-13
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x1fffff'
+  filter_system:
+    SourceImage|startswith:
+      - 'C:\Windows\System32\'
+      - 'C:\Program Files\Windows Defender\'
+  condition: selection and not filter_system
+falsepositives:
+  - Some EDR and backup agents. Tune by adding their paths to the filter.
+level: high

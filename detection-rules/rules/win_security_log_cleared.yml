@@ -1,0 +1,47 @@
+title: Windows Event Log Cleared
+id: ff9cab1b-53a3-49c3-aec7-b3ed4bc2ddbf
+status: experimental
+description: Detects the Security log being cleared (Event 1102) or wevtutil used to clear logs.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: WaterUDrinkin
+date: 2026-12-13
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Planned log maintenance by administrators
+level: high
+---
+title: Wevtutil Used To Clear Event Logs
+id: 69e23700-a7f1-485c-8157-5de5feb4fe66
+status: experimental
+description: Detects wevtutil.exe run with the clear-log option.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: WaterUDrinkin
+date: 2026-12-13
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\wevtutil.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - ' cl '
+      - ' clear-log '
+  condition: selection_img and selection_cmd
+falsepositives:
+  - Planned log maintenance by administrators
+level: high
